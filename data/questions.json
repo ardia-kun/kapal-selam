@@ -1,0 +1,22 @@
+[
+  { "q": "Basa krama inggile tembung \"mangan\" yaiku...", "options": ["Dhahar", "Sare", "Kondur", "Tindak"], "answer": 0 },
+  { "q": "Basa krama inggile tembung \"turu\" yaiku...", "options": ["Mlampah", "Sare", "Ngunjuk", "Mirsani"], "answer": 1 },
+  { "q": "Ibu nembe ... wonten pawon. Tembung krama inggil sing trep yaiku...", "options": ["Adus", "Lunga", "Turu", "Dhahar"], "answer": 3 },
+  { "q": "Basa kramane tembung \"omah\" yaiku...", "options": ["Griya / Dalem", "Margi", "Peken", "Saban"], "answer": 0 },
+  { "q": "Tembung \"tindak\" tegese padha karo tembung ngoko...", "options": ["Turu", "Lunga", "Mangan", "Maca"], "answer": 1 },
+  { "q": "Simbah nembe ... wedang jahe. Tembung krama inggil sing bener yaiku...", "options": ["Ngunjuk", "Ngombe", "Dhahar", "Mangan"], "answer": 0 },
+  { "q": "Cacahe aksara Jawa nglegena (Ha nganti Nga) ana...", "options": ["18", "20", "22", "26"], "answer": 1 },
+  { "q": "Sandhangan swara \"wulu\" ing aksara Jawa menehi swara vokal...", "options": ["u", "e", "i", "o"], "answer": 2 },
+  { "q": "Sandhangan swara \"suku\" ing aksara Jawa menehi swara vokal...", "options": ["i", "u", "e", "o"], "answer": 1 },
+  { "q": "Sandhangan kanggo mateni aksara ing pungkasan ukara diarani...", "options": ["Pangkon", "Pepet", "Taling", "Layar"], "answer": 0 },
+  { "q": "Cacahe tembang Macapat ing kasusastran Jawa ana...", "options": ["9", "10", "11", "12"], "answer": 2 },
+  { "q": "Tembang Macapat sing nduweni watak lucu, sembrana, lan ceria yaiku...", "options": ["Pocung", "Megatruh", "Maskumambang", "Durma"], "answer": 0 },
+  { "q": "Cacahe larik (baris) saben sapada ing tembang Macapat diarani...", "options": ["Guru lagu", "Guru wilangan", "Guru gatra", "Pada lingsa"], "answer": 2 },
+  { "q": "Tibaning swara vokal ing pungkasaning gatra tembang Macapat diarani...", "options": ["Guru gatra", "Guru lagu", "Guru wilangan", "Purwakanthi"], "answer": 1 },
+  { "q": "Ing crita pewayangan, Pandhawa Lima sing pambarep (nomer siji) yaiku...", "options": ["Werkudara", "Janaka", "Puntadewa", "Nakula"], "answer": 2 },
+  { "q": "Satriya Pandhawa sing nduweni gaman Kuku Pancanaka yaiku...", "options": ["Arjuna", "Werkudara (Bima)", "Sadewa", "Yudhistira"], "answer": 1 },
+  { "q": "Satriya pewayangan putrane Werkudara sing bisa mabur yaiku...", "options": ["Abimanyu", "Gatotkaca", "Antasena", "Srikandhi"], "answer": 1 },
+  { "q": "Paribasan \"Adigang, adigung, adiguna\" nduweni teges ngendelake...", "options": ["Kekuwatan, kaluhuran, lan kapinteran", "Bandha, rupa, lan omah", "Kanca, sedulur, lan tangga", "Ilmu, agama, lan budi"], "answer": 0 },
+  { "q": "Paribasan \"Becik ketitik ala ketara\" tegese...", "options": ["Wong pinter mesthi sugih", "Tumindak becik lan ala bakal katon", "Sapa sing sregep bakal menang", "Rukun agawe santosa"], "answer": 1 },
+  { "q": "Paribasan \"Jer basuki mawa beya\" nduweni teges...", "options": ["Kabeh gegayuhan butuh pangorbanan", "Aja seneng nyalahake liyan", "Wong sabar bakal begja", "Urip iku kudu tulung-tinulung"], "answer": 0 }
+]

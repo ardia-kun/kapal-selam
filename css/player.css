@@ -1,0 +1,72 @@
+/* Styles specific to Player (Siswa) mobile view */
+.top-header {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 3px solid #2dd4bf;
+}
+.brand-title { margin: 0; font-size: 18px; font-weight: 800; }
+.brand-sub { margin: 2px 0 0; font-size: 12px; color: #ccfbf1; font-weight: 600; }
+
+.main-wrap { flex: 1; width: 100%; max-width: 520px; margin: 0 auto; padding: 18px 16px; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+.card { background: #fff; border: 2px solid var(--border-soft); border-radius: var(--radius-lg); padding: 20px; box-shadow: 0 8px 24px rgba(15,23,42,0.08); display: flex; flex-direction: column; gap: 14px; }
+.field-label { display: block; font-size: 13px; font-weight: 800; color: #475569; margin-bottom: 6px; }
+.text-input {
+  width: 100%; padding: 12px 14px; min-height: 48px; border-radius: var(--radius-sm);
+  border: 2px solid #cbd5e1; background: #fff; color: #0f172a; font-weight: 700; outline: none;
+}
+.text-input:focus { border-color: #0d9488; }
+.code-input { text-transform: uppercase; letter-spacing: 0.22em; text-align: center; font-size: 22px !important; }
+
+.status-pill {
+  padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; text-align: center;
+  background: #fffbeb; border: 2px solid #fde047; color: #854d0e;
+}
+.status-pill.ready { background: #f0fdf4; border-color: #86efac; color: #166534; }
+
+.game-topbar {
+  background: #0f172a; color: #fff; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 2px solid #2dd4bf;
+}
+.river-mini {
+  position: relative; background: linear-gradient(180deg, #0284c7, #0369a1);
+  border-top: 6px solid #22c55e; border-bottom: 6px solid #16a34a;
+  padding: 8px 12px; display: flex; flex-direction: column; gap: 4px; max-height: 150px; overflow-y: auto;
+}
+.lane-mini { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: #fff; }
+.lane-bar-bg { flex: 1; height: 14px; background: rgba(15,23,42,0.38); border-radius: 999px; overflow: hidden; }
+.lane-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+.quiz-area { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+.question-box {
+  background: #fff; border: 3px solid #0d9488; border-radius: var(--radius-lg); padding: 18px;
+  text-align: center; font-size: clamp(16px, 4.5vw, 20px); font-weight: 800; line-height: 1.4; color: #0f172a;
+  min-height: 110px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(15,23,42,0.08);
+}
+.options-col { display: flex; flex-direction: column; gap: 10px; }
+.option-btn {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px;
+  border: 2.5px solid #cbd5e1; background: #fff; color: #0f172a; font-size: 16px; font-weight: 800;
+  text-align: left; min-height: 58px; box-shadow: 0 2px 6px rgba(15,23,42,0.06);
+}
+.option-btn:active:not(:disabled) { transform: scale(0.98); background: #eff6ff; border-color: #2563eb; }
+.option-btn.correct-flash { background: #16a34a !important; border-color: #15803d !important; color: #fff !important; }
+.option-btn.wrong-flash { background: #dc2626 !important; border-color: #b91c1c !important; color: #fff !important; }
+.opt-letter {
+  width: 32px; height: 32px; border-radius: 8px; background: #e2e8f0; color: #1e293b;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0;
+}
+.lock-banner {
+  background: #dc2626; color: #fff; padding: 8px 16px; border-radius: 999px;
+  font-size: 14px; font-weight: 800; text-align: center;
+}
+.finish-card {
+  background: #0f172a; color: #fff; border-radius: var(--radius-lg); padding: 28px 18px;
+  text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+
+.results-table-wrap { width: 100%; overflow-x: auto; background: #fff; border-radius: var(--radius-lg); border: 2px solid var(--border-soft); }
+table.results-table { width: 100%; border-collapse: collapse; }
+table.results-table th { background: #0f172a; color: #fff; padding: 10px; text-align: left; font-size: 13px; }
+table.results-table td { padding: 10px; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 13px; }
+table.results-table tr.me td { background: #fef9c3; }
