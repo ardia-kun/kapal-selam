@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PLAYER (Siswa) — Lomba Perahu Naga Bahasa Jawa</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/player.css" />
+  <script src="https://unpkg.com/mqtt@5.3.5/dist/mqtt.min.js"></script>
+</head>
+<body>
+  <section id="screen-join" class="screen active">
+    <header class="top-header">
+      <div>
+        <h1 class="brand-title">🚣 PLAYER — Perahu Naga</h1>
+        <p class="brand-sub">Lomba Bahasa Jawa</p>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <a href="index.html" class="btn btn-soft btn-sm">🏠</a>
+        <button type="button" class="btn btn-soft btn-sm" onclick="window.toggleSound()"><span id="sound-icon">🔊</span></button>
+      </div>
+    </header>
+    <main class="main-wrap">
+      <div id="conn-status" class="status-pill">🟡 Menghubungkan jaringan...</div>
+      <div class="card">
+        <div>
+          <label class="field-label" for="join-name">Nama Regu / Nama Kamu</label>
+          <input type="text" id="join-name" class="text-input" maxlength="24" placeholder="Contoh: Regu Bima" />
+        </div>
+        <div>
+          <label class="field-label" for="join-code">Kode Ruang (6 Karakter dari Guru)</label>
+          <input type="text" id="join-code" class="text-input code-input" maxlength="6" placeholder="ABC234" autocomplete="off" autocapitalize="characters" oninput="this.value=window.cleanCode(this.value)" />
+        </div>
+        <button type="button" id="btn-join" class="btn btn-blue" style="font-size:16px;" onclick="window.joinRoom()">🤝 Gabung ke Ruang</button>
+      </div>
+    </main>
+  </section>
+
+  <section id="screen-lobby" class="screen">
+    <header class="top-header">
+      <div>
+        <h1 class="brand-title">Ruang: <span id="lobby-code">------</span></h1>
+        <p class="brand-sub" id="lobby-me-name">-</p>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm" onclick="window.leaveRoom()">Keluar</button>
+    </header>
+    <main class="main-wrap">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:44px;">⏳</div>
+        <h2 style="margin:0; font-size:20px; color:#0f766e;">Berhasil Masuk!</h2>
+        <p style="margin:0; font-size:14px; color:#475569; line-height:1.5;">
+          Menunggu Guru (Host) menekan tombol <strong>Mulai Lomba</strong>...
+        </p>
+        <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:12px; padding:12px; font-weight:700; color:#334155;">
+          Total peserta di lobi: <span id="lobby-count">1</span> regu
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <section id="screen-game" class="screen">
+    <div class="game-topbar">
+      <span id="game-score" style="font-weight:800; font-size:14px;">Langkah: 0/12</span>
+      <span id="game-timer" style="font-weight:800; font-size:14px; color:#2dd4bf;">00:00</span>
+      <button type="button" class="btn btn-danger btn-sm" style="padding:4px 10px; min-height:36px;" onclick="window.leaveRoom()">Keluar</button>
+    </div>
+    <div id="river-mini" class="river-mini"></div>
+    <div id="quiz-area" class="quiz-area"></div>
+  </section>
+
+  <section id="screen-results" class="screen">
+    <header class="top-header">
+      <div>
+        <h1 class="brand-title">🏆 Hasil Lomba</h1>
+        <p class="brand-sub">Menunggu Host untuk ronde berikutnya</p>
+      </div>
+    </header>
+    <main class="main-wrap" style="justify-content:flex-start;">
+      <div class="card" style="text-align:center; background:#fffbeb; border-color:#f59e0b;">
+        <div style="font-size:38px;">🏆</div>
+        <div style="font-size:12px; font-weight:800; color:#b45309;">JUARA 1</div>
+        <div id="winner-name" style="font-size:24px; font-weight:800; color:#78350f;">-</div>
+      </div>
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead><tr><th>#</th><th>Regu</th><th>Langkah</th><th>Benar</th></tr></thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+      <button type="button" class="btn btn-soft" onclick="window.leaveRoom()">🏠 Keluar / Gabung Ruang Lain</button>
+    </main>
+  </section>
+
+  <div id="toast-box" class="toast hidden"></div>
+
+  <script type="module" src="js/player.js"></script>
+</body>
+</html>

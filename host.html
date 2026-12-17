@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HOST (Guru) — Lomba Perahu Naga Bahasa Jawa</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/host.css" />
+  <script src="https://unpkg.com/mqtt@5.3.5/dist/mqtt.min.js"></script>
+</head>
+<body>
+  <input type="file" id="custom-music-input" accept="audio/*" class="hidden" onchange="window.handleCustomMusicUpload(event)" />
+
+  <section id="screen-setup" class="screen active">
+    <header class="top-header">
+      <div class="brand-wrap">
+        <div class="brand-icon">👑</div>
+        <div>
+          <h1 class="brand-title">HOST / Guru — Lomba Perahu Naga</h1>
+          <p class="brand-sub" id="setup-subtitle">Kontrol Ruang, Bank Soal &amp; Layar Proyektor</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-dark btn-sm">🏠 Menu</a>
+        <button type="button" class="btn btn-dark btn-sm" onclick="window.toggleSound()"><span class="sound-icon">🔊</span> <span class="sound-label">Suara: Hidup</span></button>
+        <button type="button" class="btn btn-dark btn-sm" onclick="window.toggleFullscreen()">⛶ <span class="fs-label">Layar Penuh</span></button>
+      </div>
+    </header>
+
+    <div class="music-bar">
+      <div class="music-bar-left">
+        <span class="music-badge">🎶 MUSIK GAMELAN JAWA</span>
+        <button type="button" class="btn btn-amber btn-sm" onclick="window.toggleMusic()"><span class="music-icon">🎵</span> <span class="music-label">Putar Musik Jawa</span></button>
+        <select class="music-select music-track-select" onchange="window.setMusicTrack(this.value)">
+          <option value="gundhul">Gundhul-Gundhul Pacul</option>
+          <option value="suwe">Suwe Ora Jamu</option>
+          <option value="cublak">Cublak-Cublak Suweng</option>
+          <option value="lirilr">Lir-Ilir</option>
+          <option value="custom" class="opt-custom-music hidden">MP3 Kustom</option>
+        </select>
+        <button type="button" class="btn btn-soft btn-sm" onclick="document.getElementById('custom-music-input').click()">📂 MP3 Sendiri</button>
+      </div>
+      <div class="volume-wrap">
+        <span>🔈</span>
+        <input type="range" min="0" max="100" value="75" class="volume-slider" oninput="window.setMusicVolume(this.value)" />
+        <span class="volume-val">75%</span>
+      </div>
+    </div>
+
+    <main class="main-wrap">
+      <div id="mp-status-bar" class="mp-status-bar connecting">
+        <span id="mp-status-text">🟡 Menghubungkan Jaringan Multiplayer...</span>
+        <button type="button" class="btn btn-soft btn-sm" onclick="window.reconnectMultiplayer()">🔄 Hubungkan Ulang</button>
+      </div>
+
+      <div class="setup-grid">
+        <div class="card">
+          <h2 class="card-title">⚙️ Pengaturan Lomba</h2>
+          <label class="field-label">Panjang Arena Sungai</label>
+          <div class="choice-row" id="track-btns">
+            <button type="button" class="choice-btn" data-steps="8" onclick="window.setTrackSteps(8)">Pendek<small>8 langkah</small></button>
+            <button type="button" class="choice-btn active" data-steps="12" onclick="window.setTrackSteps(12)">Sedang<small>12 langkah</small></button>
+            <button type="button" class="choice-btn" data-steps="16" onclick="window.setTrackSteps(16)">Panjang<small>16 langkah</small></button>
+          </div>
+          <label class="field-label">Kapasitas Maksimal Regu</label>
+          <div class="choice-row" id="max-btns">
+            <button type="button" class="choice-btn" data-max="10" onclick="window.setMaxPlayers(10)">10<small>Regu</small></button>
+            <button type="button" class="choice-btn" data-max="20" onclick="window.setMaxPlayers(20)">20<small>Regu</small></button>
+            <button type="button" class="choice-btn active" data-max="30" onclick="window.setMaxPlayers(30)">30<small>Regu</small></button>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <h2 class="card-title">🚀 Mulai Sebagai Host</h2>
+            <p style="margin:0; font-size:14px; color:#475569; line-height:1.5;">
+              Siswa membuka <strong>player.html</strong> di HP/Laptop mereka lalu memasukkan <strong>Kode Ruang 6 karakter</strong> yang muncul di layar ini.
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn btn-amber" onclick="window.openEditor()">✏️ Edit Soal (<span id="question-count-badge">20</span>)</button>
+            <button type="button" id="btn-create-room" class="btn btn-primary" style="flex:1; font-size:15px;" onclick="window.createRoom()">🚀 Buat Ruang Lomba</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <section id="screen-lobby" class="screen">
+    <header class="top-header">
+      <div class="brand-wrap">
+        <div class="brand-icon">🌐</div>
+        <div>
+          <h1 class="brand-title">Lobi Host — Perahu Naga</h1>
+          <p class="brand-sub" id="lobby-engine-label">Siap menerima peserta...</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-dark btn-sm" onclick="window.reconnectMultiplayer()">🔄 Refresh Jaringan</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="window.confirmCloseRoom()">🚪 Tutup Ruang</button>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <div class="lobby-body">
+        <div class="room-code-box">
+          <span style="font-size:13px; font-weight:800; color:#92400e;">BAGIKAN KODE INI KE PLAYER (SISWA)</span>
+          <div id="lobby-room-code" class="room-code-big">------</div>
+          <button type="button" class="btn btn-amber" onclick="window.copyRoomCode()">📋 Salin Kode Ruang</button>
+          <div id="lobby-meta-info" style="font-size:13px; font-weight:700; color:#78350f;"></div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 class="card-title" style="margin:0;">🚣 Regu Bergabung (<span id="lobby-player-count">0</span>/<span id="lobby-max-count">30</span>)</h2>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="window.setLobbyView('list')">Daftar</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="window.setLobbyView('grid')">Grid</button>
+            </div>
+          </div>
+          <input type="text" id="lobby-search" class="text-input" placeholder="🔍 Cari nama regu..." oninput="window.renderLobbyUI()" />
+          <div id="lobby-player-list" class="lobby-player-list"></div>
+          <button type="button" id="btn-mp-start" class="btn btn-primary" style="font-size:16px; margin-top:auto;" onclick="window.hostStartGame()">▶️ Mulai Lomba Sekarang</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <section id="screen-game" class="screen">
+    <div class="game-topbar">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <span id="game-timer" class="timer-pill">⏱️ 00:00</span>
+        <span id="game-room-badge" class="room-mini-pill">Ruang: ------</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+        <button type="button" class="btn btn-amber btn-sm" onclick="window.toggleMusic()"><span class="music-icon">🎵</span> <span class="music-label-short">Musik</span></button>
+        <button type="button" class="btn btn-dark btn-sm" onclick="window.toggleSound()"><span class="sound-icon">🔊</span></button>
+        <button type="button" class="btn btn-dark btn-sm" onclick="window.toggleFullscreen()">⛶</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="window.confirmEndRace()">🏁 Akhiri Lomba</button>
+      </div>
+    </div>
+
+    <div class="river-arena">
+      <div class="finish-line"></div>
+      <div id="river-lanes"></div>
+    </div>
+
+    <div class="spectator-area">
+      <div id="spectator-grid" class="spectator-grid"></div>
+    </div>
+  </section>
+
+  <section id="screen-editor" class="screen">
+    <header class="top-header">
+      <div class="brand-wrap">
+        <div class="brand-icon">✏️</div>
+        <div>
+          <h1 class="brand-title">Editor Bank Soal Bahasa Jawa</h1>
+          <p class="brand-sub">Ubah, tambah, atau hapus soal sebelum lomba</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-dark btn-sm" onclick="window.confirmResetQuestions()">🔄 Reset Soal</button>
+        <button type="button" class="btn btn-amber btn-sm" onclick="window.addNewQuestion()">➕ Tambah Soal</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.closeEditor()">💾 Simpan &amp; Kembali</button>
+      </div>
+    </header>
+    <main id="editor-list" class="main-wrap"></main>
+  </section>
+
+  <section id="screen-results" class="screen">
+    <header class="top-header">
+      <div class="brand-wrap">
+        <div class="brand-icon">🏆</div>
+        <div>
+          <h1 class="brand-title">Papan Juara — Host</h1>
+          <p class="brand-sub">Rekap Hasil Lomba Bahasa Jawa</p>
+        </div>
+      </div>
+    </header>
+    <main class="main-wrap">
+      <div class="winner-banner">
+        <div style="font-size:44px;">🏆</div>
+        <div style="font-size:13px; font-weight:800; color:#b45309;">PEMENANG LOMBA</div>
+        <div id="winner-name" style="font-size:clamp(24px,4vw,36px); font-weight:800; color:#78350f;">-</div>
+        <div id="winner-detail" style="font-size:14px; font-weight:700; color:#92400e;"></div>
+      </div>
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <thead><tr><th>Peringkat</th><th>Nama Regu</th><th>Langkah</th><th>Benar</th><th>Salah</th><th>Waktu Finis</th></tr></thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+        <button type="button" class="btn btn-primary" onclick="window.playAgain()">🔄 Main Lagi (Kembali ke Lobi)</button>
+        <button type="button" class="btn btn-soft" onclick="window.returnToSetup()">🏠 Atur Ulang / Beranda</button>
+      </div>
+    </main>
+  </section>
+
+  <div id="custom-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title" class="modal-title">Konfirmasi</h3>
+      <p id="modal-msg" class="modal-msg"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" onclick="window.closeModal()">Batal</button>
+        <button type="button" id="modal-confirm-btn" class="btn btn-primary">Ya</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast-box" class="toast hidden" role="status"></div>
+
+  <script type="module" src="js/host.js"></script>
+</body>
+</html>
