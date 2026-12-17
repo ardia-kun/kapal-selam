@@ -1,3 +1,9 @@
+// PIN Hash (SHA-256) untuk akses Host (Guru).
+// PIN default saat ini: "123456"
+// Untuk mengganti PIN, buka Console Browser (F12) lalu jalankan:
+// crypto.subtle.digest('SHA-256', new TextEncoder().encode('PIN_BARU_KAMU')).then(b => console.log([...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('')))
+export const HOST_PIN_HASH = '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92';
+
 export const MQTT_BROKER_URL = 'wss://broker.emqx.io:8084/mqtt';
 export const TOPIC_PREFIX = 'lomba-perahu-jawa-v3/room/';
 export const BC_CHANNEL_NAME = 'lomba_perahu_jawa_v3';

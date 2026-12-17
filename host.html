@@ -9,6 +9,21 @@
   <script src="https://unpkg.com/mqtt@5.3.5/dist/mqtt.min.js"></script>
 </head>
 <body>
+  <!-- SCREEN 0: KUNCI PIN HOST -->
+  <div id="host-auth-overlay" class="auth-overlay">
+    <div class="auth-card">
+      <div style="font-size:48px;">🔐</div>
+      <h2>Akses Khusus Host (Guru)</h2>
+      <p>Masukkan PIN rahasia untuk membuka kontrol ruang dan bank soal.</p>
+      <form onsubmit="window.verifyHostPin(event)" style="display:flex; flex-direction:column; gap:12px;">
+        <input type="password" id="host-pin-input" class="pin-input" inputmode="numeric" maxlength="12" placeholder="••••••" autocomplete="off" required />
+        <div id="host-pin-error" class="auth-error"></div>
+        <button type="submit" class="btn btn-amber btn-lg">🔓 Buka Mode Host</button>
+      </form>
+      <a href="index.html" class="btn btn-soft btn-sm" style="margin-top:4px;">← Kembali ke Menu Utama</a>
+    </div>
+  </div>
+
   <input type="file" id="custom-music-input" accept="audio/*" class="hidden" onchange="window.handleCustomMusicUpload(event)" />
 
   <section id="screen-setup" class="screen active">
@@ -22,6 +37,7 @@
       </div>
       <div class="header-actions">
         <a href="index.html" class="btn btn-dark btn-sm">🏠 Menu</a>
+        <button type="button" class="btn btn-danger btn-sm" onclick="window.lockHost()">🔒 Kunci</button>
         <button type="button" class="btn btn-dark btn-sm" onclick="window.toggleSound()"><span class="sound-icon">🔊</span> <span class="sound-label">Suara: Hidup</span></button>
         <button type="button" class="btn btn-dark btn-sm" onclick="window.toggleFullscreen()">⛶ <span class="fs-label">Layar Penuh</span></button>
       </div>

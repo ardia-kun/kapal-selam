@@ -1,4 +1,4 @@
-import { TOPIC_PREFIX, TEAM_PRESETS, escapeHtml, generateRoomCode, formatTimeMs, formatFinishTime } from './config.js';
+import { HOST_PIN_HASH, TOPIC_PREFIX, TEAM_PRESETS, escapeHtml, generateRoomCode, formatTimeMs, formatFinishTime } from './config.js';
 import { RealtimeClient } from './network.js';
 import { GamelanAudio } from './audio.js';
 
@@ -375,7 +375,51 @@ function returnToSetup() {
 }
 
 // Expose to window for inline HTML handlers
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function checkHostAuth() {
+  const overlay = document.getElementById('host-auth-overlay');
+  if (!overlay) return;
+  if (sessionStorage.getItem('host_unlocked') === HOST_PIN_HASH) {
+    overlay.classList.add('hidden');
+  } else {
+    overlay.classList.remove('hidden');
+    const inp = document.getElementById('host-pin-input');
+    if (inp) setTimeout(() => inp.focus(), 100);
+  }
+}
+
+async function verifyHostPin(e) {
+  if (e) e.preventDefault();
+  const inp = document.getElementById('host-pin-input');
+  const err = document.getElementById('host-pin-error');
+  const val = (inp.value || '').trim();
+  if (!val) return;
+  const hash = await sha256Hex(val);
+  if (hash === HOST_PIN_HASH) {
+    sessionStorage.setItem('host_unlocked', HOST_PIN_HASH);
+    document.getElementById('host-auth-overlay').classList.add('hidden');
+    err.textContent = '';
+    inp.value = '';
+    showToast('Selamat datang, Host!', 'success');
+  } else {
+    err.textContent = '❌ PIN salah! Akses ditolak.';
+    inp.value = '';
+    inp.focus();
+  }
+}
+
+function lockHost() {
+  sessionStorage.removeItem('host_unlocked');
+  checkHostAuth();
+}
+
 Object.assign(window, {
+  verifyHostPin, lockHost,
   toggleSound, toggleFullscreen, toggleMusic, setMusicTrack, setMusicVolume, handleCustomMusicUpload,
   reconnectMultiplayer, setTrackSteps, setMaxPlayers, openEditor, closeEditor, addNewQuestion, deleteQuestion,
   confirmResetQuestions, createRoom, setLobbyView, renderLobbyUI, copyRoomCode, hostStartGame,
@@ -388,6 +432,7 @@ Object.assign(window, {
 document.getElementById('modal-confirm-btn').addEventListener('click', () => { const c = modalCb; closeModal(); if (c) c(); });
 
 function bootApp() {
+  checkHostAuth();
   updateMusicUI();
   loadQuestions();
   showScreen('screen-setup');

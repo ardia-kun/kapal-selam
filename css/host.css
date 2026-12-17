@@ -142,3 +142,26 @@ table.results-table { width: 100%; border-collapse: collapse; min-width: 520px; 
 table.results-table th { background: #0f172a; color: #fff; padding: 12px 14px; text-align: left; font-size: 13px; }
 table.results-table td { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 14px; }
 table.results-table tr.rank-1 td { background: #fef9c3; }
+
+/* Host PIN Lock Screen */
+.auth-overlay {
+  position: fixed; inset: 0; z-index: 20000;
+  background: linear-gradient(160deg, #78350f 0%, #92400e 50%, #451a03 100%);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.auth-card {
+  background: #fff; border-radius: var(--radius-lg); padding: 32px 24px;
+  max-width: 380px; width: 100%; text-align: center; box-shadow: var(--shadow-lg);
+  border: 3px solid #fbbf24; display: flex; flex-direction: column; gap: 14px;
+}
+.auth-card h2 { margin: 0; font-size: 22px; color: #78350f; }
+.auth-card p { margin: 0; font-size: 14px; color: #475569; line-height: 1.4; }
+.pin-input {
+  width: 100%; padding: 14px; font-size: 22px !important; font-weight: 800;
+  text-align: center; letter-spacing: 0.3em; border-radius: var(--radius-sm);
+  border: 2.5px solid #cbd5e1; outline: none; color: #0f172a;
+}
+.pin-input:focus { border-color: #d97706; }
+.auth-error {
+  color: #dc2626; font-size: 13px; font-weight: 700; min-height: 18px;
+}
